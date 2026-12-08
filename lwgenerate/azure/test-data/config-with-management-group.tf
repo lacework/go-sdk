@@ -11,7 +11,8 @@ provider "azuread" {
 }
 
 provider "azurerm" {
-  subscription_id = "test-subscription"
+  resource_provider_registrations = "legacy"
+  subscription_id                 = "test-subscription"
   features {
   }
 }

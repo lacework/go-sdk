@@ -392,8 +392,9 @@ func TestGenerationAgentlessScanningWithExtraAzureRMProviderArgs(t *testing.T) {
 	hcl, err := azure.NewTerraform(false, false, true, false, false,
 		azure.WithSubscriptionID("11111111-2222-3333-4444-111111111111"),
 		azure.WithExtraAZRMArguments(map[string]interface{}{
-			"client_id":       lwgenerate.CreateSimpleTraversal([]string{"var", "client_id"}),
-			"subscription_id": lwgenerate.CreateSimpleTraversal([]string{"var", "subscription_id"}),
+			"client_id":                       lwgenerate.CreateSimpleTraversal([]string{"var", "client_id"}),
+			"subscription_id":                 lwgenerate.CreateSimpleTraversal([]string{"var", "subscription_id"}),
+			"resource_provider_registrations": "none",
 		}),
 		azure.WithIntegrationLevel("TENANT"),
 		azure.WithRegions([]string{"West US", "East US"}),

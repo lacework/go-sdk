@@ -11,14 +11,15 @@ provider "azuread" {
 }
 
 provider "azurerm" {
-  subscription_id = "test-subscription"
+  resource_provider_registrations = "legacy"
+  subscription_id                 = "test-subscription"
   features {
   }
 }
 
 module "microsoft-entra-id-activity-log" {
   source                      = "lacework/microsoft-entra-id-activity-log/azure"
-  version                     = "~> 0.4"
+  version                     = "~> 0.5"
   application_id              = "testID"
   application_password        = "pass"
   service_principal_id        = "principal"

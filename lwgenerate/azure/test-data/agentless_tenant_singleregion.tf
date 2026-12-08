@@ -11,14 +11,16 @@ provider "azuread" {
 }
 
 provider "azurerm" {
-  subscription_id = "11111111-2222-3333-4444-111111111111"
+  resource_provider_registrations = "legacy"
+  subscription_id                 = "11111111-2222-3333-4444-111111111111"
   features {
   }
 }
 
 provider "azurerm" {
-  alias           = "agentless"
-  subscription_id = "11111111-2222-3333-4444-111111111111"
+  alias                           = "agentless"
+  resource_provider_registrations = "legacy"
+  subscription_id                 = "11111111-2222-3333-4444-111111111111"
 
   features {
     resource_group {
@@ -29,7 +31,7 @@ provider "azurerm" {
 
 module "lacework_azure_agentless_scanning_tenant_west_us" {
   source                         = "lacework/agentless-scanning/azure"
-  version                        = "~> 2.0"
+  version                        = "~> 3.0"
   create_log_analytics_workspace = false
   global                         = true
   integration_level              = "TENANT"
