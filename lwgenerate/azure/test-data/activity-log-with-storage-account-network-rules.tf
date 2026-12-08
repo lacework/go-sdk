@@ -11,7 +11,8 @@ provider "azuread" {
 }
 
 provider "azurerm" {
-  subscription_id = "11111111-2222-3333-4444-111111111111"
+  resource_provider_registrations = "legacy"
+  subscription_id                 = "11111111-2222-3333-4444-111111111111"
   features {
   }
 }
@@ -23,7 +24,7 @@ module "az_ad_application" {
 
 module "az_activity_log" {
   source                                = "lacework/activity-log/azure"
-  version                               = "~> 3.0"
+  version                               = "~> 4.1"
   application_id                        = module.az_ad_application.application_id
   application_password                  = module.az_ad_application.application_password
   infrastructure_encryption_enabled     = true

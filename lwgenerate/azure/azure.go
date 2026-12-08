@@ -606,6 +606,11 @@ func createAzureADProvider(args *GenerateAzureTfConfigurationArgs) ([]*hclwrite.
 	return blocks, nil
 }
 
+// legacyResourceProviderRegistrations makes azurerm 5 register the resource providers azurerm 4
+// registered by default, which the modules rely on in a subscription that has never used them.
+// ExtraAZRMArguments can override it.
+const legacyResourceProviderRegistrations = "legacy"
+
 // In this we need to create a provider block with a  features
 // configuration but with nothing set,  this is as per the
 // Azure examples and is of the format
@@ -617,6 +622,11 @@ func createAzureRMProvider(args *GenerateAzureTfConfigurationArgs) ([]*hclwrite.
 	blocks := []*hclwrite.Block{}
 	attrs := map[string]interface{}{}
 	featureAttrs := map[string]interface{}{}
+
+	// FortiDSPM needs azurerm < 4, which has no resource_provider_registrations argument
+	if !args.Dspm {
+		attrs["resource_provider_registrations"] = legacyResourceProviderRegistrations
+	}
 
 	// set custom args before the required ones below to ensure expected behavior (i.e., no overrides)
 	for k, v := range args.ExtraAZRMArguments {
@@ -909,7 +919,7 @@ func createAgentless(args *GenerateAzureTfConfigurationArgs) ([]*hclwrite.Block,
 // prevent_deletion_if_contains_resources = false, needed because the scanner leaves disks in
 // its resource group, away from the provider the other integrations use.
 func createAgentlessAzureRMProvider(args *GenerateAzureTfConfigurationArgs) (*hclwrite.Block, error) {
-	attrs := map[string]interface{}{}
+	attrs := map[string]interface{}{"resource_provider_registrations": legacyResourceProviderRegistrations}
 	for k, v := range args.ExtraAZRMArguments {
 		attrs[k] = v
 	}
