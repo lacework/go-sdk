@@ -103,6 +103,7 @@ const (
 	OciCfgCloudAccount
 	AwsDspmCloudAccount
 	AzureDspmCloudAccount
+	OciAlOsCloudAccount
 )
 
 // CloudAccountTypes is the list of available Cloud Account integration types
@@ -127,6 +128,7 @@ var CloudAccountTypes = map[cloudAccountType]string{
 	OciCfgCloudAccount:         "OciCfg",
 	AwsDspmCloudAccount:        "AwsDspm",
 	AzureDspmCloudAccount:      "AzureDspm",
+	OciAlOsCloudAccount:        "OciAlOs",
 }
 
 // String returns the string representation of a Cloud Account integration type
