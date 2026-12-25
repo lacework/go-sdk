@@ -149,7 +149,7 @@ func convertSeverityInt(sev int) alertRuleSeverity {
 	}
 }
 
-// Convert deprecated eventCatory values to subCategory values
+// Convert deprecated eventCategory values to subCategory values
 func convertEventCategories(categories []string) []string {
 	var res []string
 	for _, c := range categories {
@@ -238,7 +238,7 @@ func (svc *AlertRulesService) Create(rule AlertRule) (
 	return
 }
 
-// Delete deletes a Alert Rule that matches the provided guid
+// Delete deletes an Alert Rule that matches the provided guid
 func (svc *AlertRulesService) Delete(guid string) error {
 	if guid == "" {
 		return errors.New("specify an intgGuid")

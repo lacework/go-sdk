@@ -253,7 +253,7 @@ func (c *Client) NextPage(p Pageable) (bool, error) {
 
 	pageURL, err := url.Parse(pagination.Urls.NextPage)
 	if err != nil {
-		return false, errors.Wrap(err, "unable to part next page url")
+		return false, errors.Wrap(err, "unable to parse next page url")
 	}
 	// some NextPage values have query parameters which should be concatenated
 	path := pageURL.Path

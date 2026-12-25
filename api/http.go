@@ -163,7 +163,7 @@ func (c *Client) RequestDecoder(method, path string, body io.Reader, v interface
 }
 
 // RequestEncoderDecoder leverages RequestDecoder and performs an http request that first
-// encodes the provider 'data' as a JSON Reader and passes it as the body to the request
+// encodes the provided 'data' as a JSON Reader and passes it as the body to the request
 func (c *Client) RequestEncoderDecoder(method, path string, data, v interface{}) error {
 	body, err := jsonReader(data)
 	if err != nil {
